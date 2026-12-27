@@ -1,7 +1,6 @@
 class MqaDetector < Formula
   desc "Read-only FLAC library auditor with a read-only MCP stdio server"
   homepage "https://github.com/androxylo/mqa_detector"
-  version "0.1.5"
   license "GPL-3.0-or-later"
 
   livecheck do

@@ -1,7 +1,6 @@
 class Roomfir < Formula
   desc "Room-correction FIR generator and passive crossover designer with MCP server"
   homepage "https://github.com/androxylo/roomfir"
-  version "0.3.6"
   license "GPL-3.0-or-later"
 
   livecheck do

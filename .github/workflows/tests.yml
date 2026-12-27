@@ -1,0 +1,35 @@
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 5 * * 1'   # weekly: catches upstream releases the bump job missed (livecheck)
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-13, ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - name: Set up Homebrew (taps this repo)
+        uses: Homebrew/actions/setup-homebrew@main
+      - name: Audit
+        run: brew audit --strict --online --tap androxylo/tap
+      - name: Install and test mqa-detector
+        run: |
+          brew install --formula androxylo/tap/mqa-detector
+          brew test androxylo/tap/mqa-detector
+      - name: Install and test roomfir
+        if: matrix.os != 'ubuntu-24.04-arm'   # no linux-arm64 roomfir build yet
+        run: |
+          brew install --formula androxylo/tap/roomfir
+          brew test androxylo/tap/roomfir
+      - name: Livecheck
+        if: matrix.os == 'ubuntu-latest'
+        run: brew livecheck --tap androxylo/tap

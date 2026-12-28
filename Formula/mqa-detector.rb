@@ -9,18 +9,18 @@ class MqaDetector < Formula
   end
 
   on_macos do
-    url "https://github.com/androxylo/mqa_detector/releases/download/v0.1.5/mqa-detector-v0.1.5-macos-universal.tar.gz"
-    sha256 "51a7bf028589283515dd9dbedf46b098f411033cc485638d15d0c4fb0b578ea2"
+    url "https://github.com/androxylo/mqa_detector/releases/download/v0.1.7/mqa-detector-v0.1.7-macos-universal.tar.gz"
+    sha256 "45eda2b0babc607e81e5df1f944b4efccdadceed3d7fbb2b1597122549cf48ff"
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/androxylo/mqa_detector/releases/download/v0.1.5/mqa-detector-v0.1.5-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "995df9d8a482b1d3028194af455b4c67178f224859fad30da3397258bc895ec2"
+      url "https://github.com/androxylo/mqa_detector/releases/download/v0.1.7/mqa-detector-v0.1.7-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "29edb66a53d178208e8dc1e72ee0abc861f8f2891126b5fe51a75b590089a900"
     end
     on_arm do
-      url "https://github.com/androxylo/mqa_detector/releases/download/v0.1.5/mqa-detector-v0.1.5-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "927b74e8d8f2d15c3eea389c488f2ea7d60f4c9f430ba7174b2f32902757a8c6"
+      url "https://github.com/androxylo/mqa_detector/releases/download/v0.1.7/mqa-detector-v0.1.7-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "f152364a14f5ecee5e80f48bf1b896850e408b953a9f76ab75abd31fbca0e11e"
     end
   end
 
